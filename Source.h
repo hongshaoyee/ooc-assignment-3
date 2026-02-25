@@ -13,7 +13,7 @@ private:
   double activity_bq_per_kg {0.0};
   int source_identifier {0};
   bool valid_date(int recorded_year, int recorded_month, int recorded_day) const;
-  bool valid_source_type(const std::string& source_type) const;
+  bool valid_type(const std::string& source_type) const;
   bool valid_activity(double source_activity) const;
 public:
   // Default constructor

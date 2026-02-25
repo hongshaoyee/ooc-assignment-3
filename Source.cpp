@@ -18,7 +18,7 @@ bool RadioactiveSource::valid_date(int recorded_year, int recorded_month, int re
   return true;
 }
 
-bool RadioactiveSource::valid_source_type(const std::string& source_type) const
+bool RadioactiveSource::valid_type(const std::string& source_type) const
 {
   return (source_type=="Na-22"||source_type=="Cs-136"||source_type=="Co-92");
 }
@@ -30,7 +30,7 @@ bool RadioactiveSource::valid_activity(double source_activity) const
 
 bool RadioactiveSource::set_type(const std::string& source_type)
 {
-  if (!valid_source_type(source_type))
+  if (!valid_type(source_type))
   {
     std::cerr<<"[Source] Invalid source type: "<<source_type<<
     " (allowed: Na-22, Cs-136, Co-92). Keeping previous value.\n";
@@ -74,4 +74,12 @@ bool RadioactiveSource::set_identifier(int new_identifier)
   }
   source_identifier=new_identifier;
   return true;
+}
+
+void RadioactiveSource::print_data() const
+{
+  std::cout<<"RadioactiveSource: [type,date,activity,id] = ["<< type<< ",";
+  std::cout<<std::setw(4)<<std::setfill('0')<<year<<"-"<<std::setw(2)<<std::setfill('0')<<month<<"-"
+  <<std::setw(2) << std::setfill('0')<<day<<std::setfill(' ') << ",";
+  std::cout<<activity_bq_per_kg<<" Bq/kg,"<<source_identifier<<"]\n";
 }
