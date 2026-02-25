@@ -17,3 +17,13 @@ bool RadioactiveSource::valid_date(int recorded_year, int recorded_month, int re
   if (recorded_day<1||recorded_day>31) return false;
   return true;
 }
+
+bool RadioactiveSource::valid_source_type(const std::string& source_type) const
+{
+  return (source_type=="Na-22"||source_type=="Cs-136"||source_type=="Co-92");
+}
+
+bool RadioactiveSource::valid_activity(double source_activity) const
+{
+  return (source_activity>=0.0);
+}
