@@ -36,5 +36,6 @@ public:
   bool set_date(int recorded_year, int recorded_month, int recorded_day);
   bool set_activity(double activity);
   bool set_identifier(int new_identifier);
+  void print_data() const;
 };
 #endif
