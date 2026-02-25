@@ -16,7 +16,7 @@ private:
   bool valid_type(const std::string& detector_type) const;
 public:
   // Default constructor
-  RadiationDetector()=default;
+  RadiationDetector();
   // Parameterised constructor
   RadiationDetector(std::string detector_type, bool on);
   // Destructor (in-line)
