@@ -14,6 +14,7 @@ private:
   unsigned long long total_counts {0};
   std::mt19937 random_number;
   bool valid_type(const std::string& detector_type) const;
+  double efficiency_for_type() const;
 public:
   // Default constructor
   RadiationDetector();
