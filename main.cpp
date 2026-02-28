@@ -8,12 +8,12 @@
 
 bool switch_on_off(const std::string& s, bool& out)
 {
-  if (s=="on")
+  if (s=="ON")
   {
     out=true;
     return true;
   }
-  if (s=="off")
+  if (s=="OFF")
   {
     out=false;
     return true;
@@ -66,7 +66,7 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
       bool on=false;
       if (!switch_on_off(onoff, on))
       {
-        std::cerr<<"Config error (line "<<num_of_line<<"): detector status must be on/off\n";
+        std::cerr<<"Config error (line "<<num_of_line<<"): detector status must be ON/OFF\n";
         return false;
       }
       if (!detector.set_type(det_type))
