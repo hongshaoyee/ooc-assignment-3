@@ -33,7 +33,7 @@ bool RadiationDetector::set_type(const std::string& detector_type)
 double RadiationDetector::efficiency_for_type() const
 {
   if (type=="Geiger") return 0.15;
-  else if (type=="Proportional") return 0.35;
+  else if (type=="Ionisation") return 0.35;
   else if (type=="Germanium") return 0.50;
   else if (type=="Scintillator") return 0.80;
   return -1.0;
