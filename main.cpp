@@ -6,6 +6,20 @@
 #include "Source.h"
 #include "Detector.h"
 
+bool switch_on_off(const std::string& s, bool& out)
+{
+  if (s=="on")
+  {
+    out=true;
+    return true;
+  }
+  if (s=="off")
+  {
+    out=false;
+    return true;
+  }
+  return false;
+}
 bool read_config(const std::string& filename, RadiationDetector& detector, 
     std::vector<RadioactiveSource>& sources)
 {
@@ -39,7 +53,19 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
         "): DETECTOR line must be: DETECTOR <type> <ON/OFF>\n";
         return false;
       }
-      bool on=on; //for now take on
+      bool on=false;
+      if (!switch_on_off(onoff, on))
+      {
+        std::cerr<<"Config error (line "<<num_of_line<<"): detector status must be on/off\n";
+        return false;
+      }
+      if (!detector.set_type(det_type))
+      {
+        std::cerr<<"Config error (line "<<num_of_line<<"): detector type invalid\n";
+        return false;
+      }
+      detector.set_status(on);
+      detector_set=true;
     }
     else if (tag=="SOURCE")
     {
