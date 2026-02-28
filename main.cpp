@@ -129,3 +129,20 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
   }
   return true;
 }
+
+int main()
+{
+  std::string config_file="configuration.txt";
+  RadiationDetector detector;
+  std::vector<RadioactiveSource> sources;
+  if(!read_config(config_file, detector, sources))
+  {
+    std::cerr<<"Configuration failed.\n";
+    return 1;
+  }
+  std::cout<<"Sources\n";
+  for (std::size_t i=0; i<sources.size(); ++i)
+  {
+    sources[i].print_data();
+  }
+}
