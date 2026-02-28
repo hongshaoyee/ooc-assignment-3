@@ -145,4 +145,15 @@ int main()
   {
     sources[i].print_data();
   }
+
+  std::cout<<"\nDetector|n";
+  detector.print_data();
+  std::cout<<"\nMeasurements\n";
+  for (std::size_t i=0; i<sources.size(); ++i)
+  {
+    unsigned long long count=detector.measure(sources[i]);
+    std::cout<<"Source ID"<<sources[i].get_identifier()
+    <<"("<<sources[i].get_type()<<"):"<<count<<"counts\n";
+  }
+  return 0;
 }
