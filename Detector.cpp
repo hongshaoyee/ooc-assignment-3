@@ -15,7 +15,7 @@ RadiationDetector::RadiationDetector(std::string detector_type, bool on) : Radia
 
 bool RadiationDetector::valid_type(const std::string& detector_type) const
 {
-  return (detector_type=="Scintillator"||detector_type =="Geiger"||detector_type=="Germanium");
+  return (detector_type=="Scintillator"||detector_type =="Geiger"||detector_type=="Germanium"||detector_type=="Ionisation");
 }
 
 bool RadiationDetector::set_type(const std::string& detector_type)
@@ -23,7 +23,7 @@ bool RadiationDetector::set_type(const std::string& detector_type)
   if (!valid_type(detector_type))
   {
     std::cerr<<"[Detector] Invalid detector type: "<<detector_type
-    <<" (allowed: Scintillator, Geiger, Germanium). Keeping previous value.\n";
+    <<" (allowed: Scintillator, Geiger, Germanium, Ionisation). Keeping previous value.\n";
     return false;
   }
   type=detector_type;
