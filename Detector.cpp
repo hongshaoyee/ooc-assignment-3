@@ -51,6 +51,6 @@ void RadiationDetector::print_data() const
   std::string status_text;
   if (status) { status_text = "ON"; }
   else { status_text = "OFF"; }
-  std::cout<<"RadiationDetector: [type, status, total_counts]=["
-  <<type<<","<<status_text<<","<<total_counts<<"]\n";
+  std::cout<<"RadiationDetector: [type, status]=["
+  <<type<<","<<status_text<<","<<"]\n";
 }
