@@ -110,5 +110,11 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
       }
       sources.push_back(s);
     }
+    else
+    {
+      std::cerr<<"Config error (line"<<num_of_line<<"): unknown tag:"
+      <<tag<<". Use DETECTOR or SOURCE as tag.\n";
+      return false;
+    }
   }
 }
