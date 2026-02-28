@@ -20,6 +20,16 @@ bool switch_on_off(const std::string& s, bool& out)
   }
   return false;
 }
+
+bool used_identifier(const std::vector<RadioactiveSource>& sources, int identifier)
+{
+  for (std::size_t i=0; i<sources.size(); ++i)
+  {
+    if (sources[i].get_identifier()==identifier) return true;
+  }
+  return false;
+}
+
 bool read_config(const std::string& filename, RadiationDetector& detector, 
     std::vector<RadioactiveSource>& sources)
 {
@@ -73,6 +83,18 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
       int year, month, day;
       double activity;
       int identifier;
+      if (!(iss>>source_type>>year>>month>>day>>activity>>identifier))
+      {
+        std::cerr<<"Config error (line"<<num_of_line<<
+        "): SOURCE line must be SOURCE <type> <year> <month> <day> <activity> <identifier>\n";
+        return false;
+      }
+      if (used_identifier(sources, identifier))
+      {
+        std::cerr<<"Config error (line"<<num_of_line<<"): identifier:"<<identifier
+        <<"is used\n";
+        return false;
+      }
       RadioactiveSource s(source_type, year, month, day, activity, identifier);
       sources.push_back(s);
     }
