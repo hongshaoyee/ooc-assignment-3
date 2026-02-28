@@ -155,5 +155,6 @@ int main()
     std::cout<<"Source ID"<<sources[i].get_identifier()
     <<"("<<sources[i].get_type()<<"):"<<count<<"counts\n";
   }
+  std::cout<<"\nTotal counts recorded:"<<detector.get_total_counts()<<"\n";
   return 0;
 }
