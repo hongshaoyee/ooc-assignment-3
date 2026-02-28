@@ -98,7 +98,7 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
       RadioactiveSource s(source_type, year, month, day, activity, identifier);
       bool alert = false;
       if(s.get_type()!=source_type) alert=true;
-      if(s.get_year()!=year) alert=true;
+      if(s.get_year()!=year||s.get_month()!=month||s.get_day()!=day) alert=true;
       if(s.get_activity()!=activity) alert=true;
       if(s.get_identifier()!=identifier) alert=true;
       if(alert)
