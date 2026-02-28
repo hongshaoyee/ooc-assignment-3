@@ -117,4 +117,15 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
       return false;
     }
   }
+  if(!detector_set)
+  {
+    std::cerr<<"Config error: no detector in"<<filename<<"\n";
+    return false;
+  }
+  if(sources.empty())
+  {
+    std::cerr<<"Config error: no source in"<<filename<<"\n";
+    return false;
+  }
+  return true;
 }
