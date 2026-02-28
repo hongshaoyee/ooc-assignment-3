@@ -20,7 +20,7 @@ bool RadioactiveSource::valid_date(int recorded_year, int recorded_month, int re
 
 bool RadioactiveSource::valid_type(const std::string& source_type) const
 {
-  return (source_type=="Na-22"||source_type=="Cs-136"||source_type=="Co-92");
+  return (source_type=="Na-22"||source_type=="Cs-136"||source_type=="Co-92"||source_type=="Am-241");
 }
 
 bool RadioactiveSource::valid_activity(double source_activity) const
@@ -33,7 +33,7 @@ bool RadioactiveSource::set_type(const std::string& source_type)
   if (!valid_type(source_type))
   {
     std::cerr<<"[Source] Invalid source type: "<<source_type<<
-    " (allowed: Na-22, Cs-136, Co-92). Keeping previous value.\n";
+    " (allowed: Na-22, Cs-136, Co-92, Am-241). Keeping previous value.\n";
     return false;
   }
   type=source_type;
