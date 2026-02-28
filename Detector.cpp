@@ -45,3 +45,12 @@ unsigned long long RadiationDetector::measure(const RadioactiveSource& source)
   return new_counts;
 
 }
+
+void RadiationDetector::print_data() const
+{
+  std::string status_text;
+  if (status) { status_text = "ON"; }
+  else { status_text = "OFF"; }
+  std::cout<<"RadiationDetector: [type, status, total_counts]=["
+  <<type<<","<<status_text<<","<<total_counts<<"]\n";
+}

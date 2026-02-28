@@ -30,6 +30,7 @@ public:
   void set_status(bool on) { status = on; }
   // If ON: return random counts (and add to total). If OFF: return 0.
   unsigned long long measure(const RadioactiveSource& source);
+  void print_data() const;
 };
 
 #endif
