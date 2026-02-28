@@ -96,6 +96,18 @@ bool read_config(const std::string& filename, RadiationDetector& detector,
         return false;
       }
       RadioactiveSource s(source_type, year, month, day, activity, identifier);
+      bool alert = false;
+      if(s.get_type()!=source_type) alert=true;
+      if(s.get_year()!=year) alert=true;
+      if(s.get_activity()!=activity) alert=true;
+      if(s.get_identifier()!=identifier) alert=true;
+      if(alert)
+      {
+        std::cerr<<"Config error (line"<<num_of_line<<
+        "): invalid SOURCE values (object kept defaults).\n";
+        std::cerr<<"Error line:"<<line<<"\n";
+        return false;
+      }
       sources.push_back(s);
     }
   }
