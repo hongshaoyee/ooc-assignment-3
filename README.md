@@ -18,11 +18,13 @@ It then prints the loaded sources and detector, performs one measurement per sou
 ## Build / Compile
 
 Compile with `g++` (C++11 or later works fine):
+```cpp
 g++ main.cpp Source.cpp Detector.cpp -o main.o
-
+```
 Run:
+```cpp
 ./main.o
-
+```
 ## How to use
 The program expects a text file called configuration.txt in the same folder as the executable.
 ### Detector line (required)
