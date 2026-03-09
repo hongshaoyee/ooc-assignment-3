@@ -157,6 +157,9 @@ If you do this, you can remove the config-reading block and keep the measurement
 
 2. Now it can be used in the config file as `SOURCE <NewType> ...`.
 
+## Validation
+In this coursework the classes are designed as a library for another programmer to use in their own `main()`. Type mistakes such as providing an int where a `std::string` is expected are prevented at compile time by C++’s strong typing, so the code will not build and the user is forced to fix the call. For inputs that have the correct type but an invalid value (e.g. an unsupported source type, an impossible date, or negative activity/ID), the class provides runtime validation via setters: each setter checks the value, prints an explanatory message to `std::cerr`, returns `false`, and leaves the object unchanged. This prevents the object from entering an invalid state while still allowing the program to continue.
+
 ## Development log
 1. Designed two classes:
 
